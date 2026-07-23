@@ -58,6 +58,130 @@ Building **AetherNet** – a revolutionary AI-powered scientific social network 
 
 ---
 
+## 🤖 AI Agent Architecture
+
+### Data Analysis Agent (`backend/agents/dataAgent.ts`)
+
+The heart of AetherNet's intelligence system – an autonomous agent that handles:
+
+#### **Core Capabilities**
+
+🔍 **Intelligent File Analysis**
+- Extracts text content and metadata from uploaded research files
+- Performs cognitive analysis using Pogon Cogniti semantic processing
+- Calculates document complexity and identifies key research concepts
+- Generates confidence scores for analytical accuracy
+
+📦 **Archive Processing**
+- Batch processes compressed archives (ZIP, TAR, etc.)
+- Parallel file extraction and analysis
+- Automatic categorization across multiple files
+- Aggregates findings and identifies cross-file relationships
+
+🧠 **Semantic Understanding**
+- Extracts semantic structure from research content
+- Builds knowledge graphs from key terms and concepts
+- Infers research categories and domains automatically
+- Discovers related topics and research connections
+
+✨ **Insight Generation**
+- Extracts key findings with supporting evidence
+- Generates natural language summaries
+- Identifies research milestones and discoveries
+- Produces actionable intelligence for researchers
+
+📊 **Timeline Management**
+- Automatically creates timeline events from analysis
+- Tracks upload dates, analysis completion, and discoveries
+- Records semantic categories and confidence metrics
+- Enables researcher to see their research journey
+
+#### **Agent Workflow**
+
+```
+User Upload → File Processing → Cognitive Analysis → Semantic Extraction 
+    ↓              ↓                    ↓                    ↓
+  Buffer      Extract Text         Find Patterns      Build Knowledge
+  Metadata    Calculate Metrics    Infer Categories    Graph
+                                        ↓
+                                   Generate Insights
+                                        ↓
+                                  Create Timeline Event
+                                        ↓
+                                   Emit Events & Cache
+                                        ↓
+                                  Return Analysis Result
+```
+
+#### **Data Structures**
+
+**AnalysisResult** – Complete analysis output
+- Key findings and semantic categories
+- Related topics and confidence scores
+- Processing time and metadata
+- Associated timeline event
+
+**TimelineEvent** – Research milestone tracking
+- Event type (upload, analysis, discovery, milestone)
+- Timestamp and description
+- Associated analysis ID and metadata
+- Sortable for research journey visualization
+
+**ProcessingQueue** – Real-time status tracking
+- Pending → Processing → Complete states
+- Allows UI to show analysis progress
+- Emits events for real-time updates
+
+#### **Event Emissions**
+
+The agent emits real-time events for reactive UI updates:
+
+```typescript
+// Analysis lifecycle
+'analysis:start' → Begins processing file
+'analysis:complete' → Returns AnalysisResult
+'analysis:error' → Handles and reports failures
+
+// Archive processing
+'archive:processing_start' → Begins batch job
+'archive:file_error' → Reports individual file issues
+'archive:processing_complete' → Returns results array
+
+// Timeline updates
+'timeline:event_added' → New event recorded
+```
+
+#### **Example Usage**
+
+```typescript
+const agent = new DataAgent();
+
+// Handle single file
+const result = await agent.analyzeUpload(fileBuffer, metadata);
+console.log(result.keyFindings); // ["Finding 1", "Finding 2", ...]
+console.log(result.semanticCategories); // ["plasma_physics", "aerospace"]
+
+// Handle archive
+const results = await agent.analyzeArchive(archiveBuffer, metadata);
+
+// Query timeline
+const timeline = agent.getTimeline({ type: 'analysis', limit: 10 });
+
+// Monitor progress
+const status = agent.getProcessingStatus(analysisId);
+```
+
+#### **Integration with AetherNet**
+
+The Data Agent feeds into:
+
+1. **AI Social Service** – Generates posts from analysis findings
+2. **Timeline Service** – Creates visual research journey
+3. **Recommendation Engine** – Matches researchers via semantic analysis
+4. **User Feed** – Personalizes content based on analysis data
+
+---
+
 ## 💼 Professional Links
 
 | Platform | Link |
@@ -136,6 +260,7 @@ I believe in **democratizing science through open collaboration**. All contribut
 ## 🎯 Vision for 2026 & Beyond
 
 - Launch AetherNet as the leading scientific social network
+- Deploy Data Agent for intelligent research analysis at scale
 - Publish groundbreaking research on plasma intelligence and consciousness
 - Build a global community of 10,000+ engaged researchers
 - Create accessible public education programs on advanced physics
@@ -156,7 +281,7 @@ I believe in **democratizing science through open collaboration**. All contribut
 
 ## ⭐ Featured Repositories
 
-- **[AetherNet](https://github.com/raefosAetherNet/aethernet2)** – AI-powered scientific social network
+- **[AetherNet](https://github.com/raefosAetherNet/aethernet2)** – AI-powered scientific social network with intelligent data analysis agent
 - *More groundbreaking projects coming soon!*
 
 ---
